@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steve Tang · Data Analyst Portfolio</title>
+  <meta name="description" content="Steve (Yipiao) Tang — Data Analyst with 7+ years at Royal Bank of Canada (RBC), BCIT Applied Data Analytics &amp; Database Design. Power BI, Microsoft Fabric, Databricks, Python, T-SQL &amp; Generative AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-photo" aria-hidden="true"></div>
+  <canvas id="bg"></canvas>
+  <div class="grid-overlay"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header class="nav">
+    <a class="logo" href="#top"><span class="dot"></span>STEVE<span class="blink">_</span></a>
+    <nav>
+      <a href="#about"><i>01.</i>About</a>
+      <a href="#skills"><i>02.</i>Skills</a>
+      <a href="#projects"><i>03.</i>Projects</a>
+      <a href="#contact"><i>04.</i>Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="status"></span>SYSTEM ONLINE · GREATER VANCOUVER, BC · OPEN TO REMOTE &amp; RELOCATION</p>
+        <h1>Hi, I'm <span class="grad glitch" data-text="Steve Tang">Steve Tang</span></h1>
+        <h2 class="typed-line">&gt; <span id="typed"></span><span class="caret">|</span></h2>
+        <p class="lead">
+          <b>7+ years at Royal Bank of Canada (RBC)</b> combined with cloud data engineering, BI, and machine learning.
+          I turn complex business data into clear, decision-ready insight with <b>Power BI</b>, <b>Microsoft Fabric</b>,
+          <b>Databricks</b>, <b>Python</b>, and <b>T-SQL</b> — and bring ideas to life with <b>Generative AI</b>.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View My Work <span>→</span></a>
+          <a class="btn ghost" href="#contact">Get in Touch</a>
+          <a class="btn ghost" href="https://github.com/SGLpoint" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <!-- Fake live dashboard -->
+      <div class="hero-panel glass">
+        <div class="panel-head">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="mono">steve@analytics: ~/dashboard</span>
+          <span class="live">● LIVE</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><small>YRS · RBC BANKING</small><b class="count" data-to="7">0</b></div>
+          <div class="kpi"><small>PROJECTS</small><b class="count" id="statProjects" data-to="0">0</b></div>
+          <div class="kpi"><small>CORE SKILLS</small><b class="count" data-to="6">0</b></div>
+        </div>
+        <div class="chart">
+          <div class="bars">
+            <span style="--h:40%"></span><span style="--h:65%"></span><span style="--h:50%"></span>
+            <span style="--h:80%"></span><span style="--h:60%"></span><span style="--h:92%"></span>
+            <span style="--h:70%"></span><span style="--h:100%"></span>
+          </div>
+          <svg class="spark" viewBox="0 0 300 80" preserveAspectRatio="none">
+            <path d="M0,65 C30,60 45,40 75,45 S120,20 150,30 S200,10 225,18 S270,5 300,8" />
+          </svg>
+        </div>
+        <pre class="code mono"><span class="c">-- insight.sql</span>
+<span class="k">SELECT</span> region, <span class="f">SUM</span>(revenue) <span class="k">AS</span> total
+<span class="k">FROM</span> sales <span class="k">GROUP BY</span> region
+<span class="k">ORDER BY</span> total <span class="k">DESC</span>;  <span class="ok">✔ 0.42s</span></pre>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <h2 class="title"><i>01.</i> About Me</h2>
+      <div class="about glass">
+        <div class="avatar"><span>ST</span></div>
+        <div>
+          <p>
+            I bring <b>7+ years of Canadian retail banking experience at Royal Bank of Canada (RBC)</b> across
+            Financial, Banking, and Client Advisor roles (2018–2025), recognized with <b>3× RBC Top Performer</b> and
+            <b>3× Digital Enablement</b> awards. That background built a strong foundation in financial data accuracy,
+            regulatory compliance, and clear stakeholder communication.
+          </p>
+          <p>
+            I have completed BCIT's <b>Applied Database Administration &amp; Design Associate Certificate</b> and am
+            completing the <b>Applied Data Analytics Certificate</b> (Expected Dec 2026). Alongside my studies, I
+            delivered multi-store business analysis (SSMS, Excel, R) and <b>AI promotional videos</b> as a Data
+            Analyst &amp; Advertising Planner for Jinlongzhai Restaurant Company.
+          </p>
+          <p class="mono loc">📍 Langley / Greater Vancouver, BC &nbsp;//&nbsp; 🌐 English · Mandarin · Cantonese &nbsp;//&nbsp; Seeking: <b>Data Analyst</b> roles</p>
+          <div class="avail">
+            <span>🇨🇦 Anywhere in Canada</span><span>🏠 Remote</span><span>🚚 Open to Relocation</span><span>🌏 US &amp; International</span>
+          </div>
+          <div class="cred-grid">
+            <a class="edu" href="https://www.bcit.ca/programs/applied-data-analytics-certificate-part-time-5512cert/" target="_blank" rel="noopener">
+              <span class="edu-ico">🎓</span>
+              <span><small>EDUCATION</small><strong>Applied Data Analytics Certificate</strong><em>BCIT · Expected Dec 2026</em></span>
+            </a>
+            <div class="edu">
+              <span class="edu-ico">🗄️</span>
+              <span><small>EDUCATION</small><strong>Applied Database Admin &amp; Design</strong><em>BCIT Associate Certificate · Completed Jul 2026</em></span>
+            </div>
+            <div class="edu">
+              <span class="edu-ico">📐</span>
+              <span><small>EDUCATION</small><strong>Statistics Studies</strong><em>University of British Columbia – Okanagan</em></span>
+            </div>
+            <div class="edu">
+              <span class="edu-ico">🏆</span>
+              <span><small>AWARDS &amp; CREDENTIALS</small><strong>RBC Top Performer (3×) &amp; Digital Enablement (3×)</strong><em>IFIC · FP1 · PFSA</em></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <h2 class="title"><i>02.</i> Skills</h2>
+      <div class="skills">
+        <div class="skill glass"><div class="ico">📊</div><h3>Power BI &amp; BI</h3><p>DAX, Power Query, Tableau, Advanced Excel (PivotTables), interactive KPI dashboards</p><div class="meter"><span style="--w:90%"></span></div></div>
+        <div class="skill glass"><div class="ico">🧩</div><h3>Microsoft Fabric</h3><p>Lakehouse, Delta tables, Dataflows, Pipelines, Semantic Models, Direct Lake, Eventstream &amp; KQL</p><div class="meter"><span style="--w:80%"></span></div></div>
+        <div class="skill glass"><div class="ico">🧱</div><h3>Databricks &amp; Cloud</h3><p>PySpark, Spark SQL, Delta Lake, Unity Catalog, AWS, Medallion ETL pipelines</p><div class="meter"><span style="--w:80%"></span></div></div>
+        <div class="skill glass"><div class="ico">🐍</div><h3>Python &amp; ML</h3><p>Python, R, Scikit-learn, XGBoost, Random Forest, ANN, Stacking, H2O AutoML</p><div class="meter"><span style="--w:85%"></span></div></div>
+        <div class="skill glass"><div class="ico">🗄️</div><h3>T-SQL &amp; Databases</h3><p>SQL, T-SQL, SSMS, KQL, relational database design &amp; data modeling</p><div class="meter"><span style="--w:85%"></span></div></div>
+        <div class="skill glass"><div class="ico">🎬</div><h3>Generative AI &amp; LLM</h3><p>AI video creation, AI APIs, Ollama, prompt engineering, text embeddings, Evidently</p><div class="meter"><span style="--w:85%"></span></div></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <h2 class="title"><i>03.</i> Projects</h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section contact">
+      <h2 class="title"><i>04.</i> Contact</h2>
+      <p class="mono">&gt; Open to Data Analyst roles across Canada, remote, or internationally — email contact preferred (English · Mandarin · Cantonese).</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:typ3318@hotmail.com">✉ typ3318@hotmail.com</a>
+        <a class="btn ghost" href="https://github.com/SGLpoint" target="_blank" rel="noopener">⌘ GitHub · SGLpoint ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mono">© <span id="year"></span> STEVE TANG // GREATER VANCOUVER, BC // BUILT WITH CODE &amp; DATA</footer>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-box glass">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="projects.js"></script>
+  <script src="main.js"></script>
+  <script src="fx.js"></script>
+</body>
+</html>
