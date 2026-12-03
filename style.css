@@ -209,9 +209,10 @@ b { color: var(--cyan); font-weight: 600; }
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
   animation: spin 4s linear infinite;
+  pointer-events: none; z-index: 2;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar img { width: calc(100% - 6px); height: calc(100% - 6px); border-radius: 50%; object-fit: cover; object-position: center; display: block; }
 
 /* Skills */
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
