@@ -1,6 +1,7 @@
 /* =========================================================
    Edit your projects here - no need to touch other files
-   category: "powerbi" | "databricks" | "python" | "aivideo"
+   category: "powerbi" | "databricks" | "python" | "aivideo" | "gaming"
+   summary   : (optional) short card copy. The popup always shows the full description.
    embed     : (optional) Power BI "Publish to web" URL -> interactive dashboard in the popup
                e.g. "https://app.powerbi.com/view?r=xxxxxxxx"
    youtube   : (optional) YouTube embed URL, e.g. "https://www.youtube.com/embed/VIDEO_ID"
@@ -12,6 +13,7 @@
 const PROJECTS = [
   {
     "title": "Credit Risk Analytics Dashboard",
+    "summary": "Explore default patterns and data quality across 32,581 loans in Power BI.",
     "category": "powerbi",
     "desc": "A 7-page interactive Power BI report exploring 32,581 loans to understand what drives default \u2014 from portfolio overview and risk factors to data quality checks and model feature evaluation.",
     "tags": [
@@ -31,6 +33,7 @@ const PROJECTS = [
   },
   {
     "title": "Loan Default Prediction \u2014 Stacked ML Ensemble",
+    "summary": "A stacked model predicted loan defaults with 91.5% accuracy on the test set.",
     "category": "python",
     "desc": "End-to-end Python machine-learning pipeline that predicts loan default. Compared 8 models and selected a stacked ensemble reaching 91.5% accuracy and 0.867 ROC AUC on held-out test data.",
     "tags": [
@@ -635,6 +638,7 @@ const PROJECTS = [
   },
   {
     "title": "Adventure Works Retail Analytics Dashboard",
+    "summary": "Compare sales, profits and product returns by region and over time.",
     "category": "powerbi",
     "desc": "A 5-page interactive executive dashboard built with UX/UI and Guided Analytics principles to track sales, profit, product returns, time trends and geographic performance.",
     "tags": [
@@ -656,6 +660,7 @@ const PROJECTS = [
   },
   {
     "title": "BC International Trade & FX Data Lakehouse",
+    "summary": "Track B.C.\u2019s reliance on U.S. trade and explore other markets with 2017\u20132026 data.",
     "category": "databricks",
     "flag": "CHARTS & ETL CODE",
     "desc": "End-to-end Databricks Medallion Architecture (Bronze \u2192 Silver \u2192 Gold) combining Bank of Canada daily FX rates and Statistics Canada trade data (2017\u20132026) to quantify U.S. market dependence and identify non-U.S. trade opportunities for BC businesses.",
@@ -822,7 +827,30 @@ const PROJECTS = [
     ]
   },
   {
+    "title": "Zodiac Sea",
+    "category": "gaming",
+    "summary": "Explore twelve zodiac palaces by the sea and challenge AI opponents in mini-games.",
+    "desc": "What would the zodiac signs look like as homes? I used AI to help me build a 3D browser game with twelve island palaces, each with its own rooms and games to discover.",
+    "tags": [
+      "AI",
+      "Three.js",
+      "WebGL 2",
+      "JavaScript",
+      "Game Design"
+    ],
+    "youtube": "https://www.youtube.com/embed/fdpGnFdnVpI",
+    "link": "https://sglpoint.github.io/Zodiac-Sea/",
+    "linkText": "Game Link \u2197",
+    "highlights": [
+      "Play eight-ball in Cancer or Gomoku in Capricorn against AI opponents at different skill levels.",
+      "Ride the waterslide in Aquarius or sit down at the piano in Leo.",
+      "Switch to night to see each constellation above its palace.",
+      "Explore in English or Chinese with a keyboard and mouse or touch controls."
+    ]
+  },
+  {
     "title": "The Elegance of Jade \u2014 AI Luxury Jewelry Commercial",
+    "summary": "A jewelry commercial that uses light and movement to reveal the translucence of jade.",
     "category": "aivideo",
     "desc": "An AI-produced luxury jewelry commercial showcasing the poise, translucence, and cultural elegance of jade through cinematic pacing and lighting.",
     "tags": [
@@ -840,6 +868,7 @@ const PROJECTS = [
   },
   {
     "title": "Neon Isolation \u2014 A Cyberpunk Tale of Loneliness",
+    "summary": "A short film about loneliness in the neon glow of a rain-soaked city.",
     "category": "aivideo",
     "desc": "A cyberpunk short film created with generative AI, contrasting rain-soaked neon cityscapes with themes of urban solitude and human emotion.",
     "tags": [
@@ -856,7 +885,20 @@ const PROJECTS = [
     ]
   },
   {
+    "title": "Jin Yong\u2019s Wuxia Legends \u2014 Fan-Made Opening",
+    "summary": "An animated tribute to 28 characters from all 15 of Jin Yong\u2019s wuxia novels.",
+    "category": "aivideo",
+    "desc": "A fan-made opening that brings 28 characters from all 15 of Jin Yong\u2019s wuxia novels into one animated tribute.",
+    "tags": [
+      "AI Animation",
+      "Wuxia",
+      "Opening Sequence"
+    ],
+    "youtube": "https://www.youtube.com/embed/VHFrFjgV8Ao"
+  },
+  {
     "title": "A Piano Dream Above the Clouds",
+    "summary": "Piano melodies meet drifting cloudscapes in this surreal vertical short.",
     "category": "aivideo",
     "desc": "A surreal AI-generated visual piece pairing soaring cloudscapes with melodic piano imagery to evoke a calm, dreamlike atmosphere.",
     "tags": [
@@ -875,6 +917,7 @@ const PROJECTS = [
   },
   {
     "title": "AI Fashion Show",
+    "summary": "A short runway film that pairs futuristic couture with cuts timed to the beat.",
     "category": "aivideo",
     "desc": "A high-energy AI-generated runway showcase designed for short-form social media, highlighting couture styling, lighting, and fluid motion.",
     "tags": [
@@ -913,5 +956,9 @@ const CATEGORIES = {
   "aivideo": {
     "label": "AI Video Creation",
     "icon": "\ud83c\udfac"
+  },
+  "gaming": {
+    "label": "Game Project",
+    "icon": "\ud83c\udfae"
   }
 };

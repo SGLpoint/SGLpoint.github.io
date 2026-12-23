@@ -87,17 +87,17 @@ function renderGrid(cat = "all") {
       : `<span class="cover-ico">${c.icon}</span>`;
     const flags = [
       p.embed ? `<span class="course mono live-tag">\u25cf INTERACTIVE</span>` : "",
-      (p.video || p.youtube) ? `<span class="course mono">\u25b6 VIDEO</span>` : "",
+      (p.video || p.youtube) ? `<span class="course mono">\u25b6 VIDEO${p.category === "gaming" && p.link ? " / GAME LINK" : ""}</span>` : "",
       p.flag ? `<span class="course mono">${esc(p.flag)}</span>` : ((p.sections && p.sections.length) ? `<span class="course mono">&lt;/&gt; CODE &amp; TABLES</span>` : ""),
       p.course ? `<span class="course mono">${esc(p.course)}</span>` : ""
     ].join("");
     return `
-      <article class="card" data-i="${p.i}" tabindex="0">
-        <div class="cover cat-${p.category}">${cover}</div>
+      <article class="card" data-i="${p.i}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="${esc(c.label)} — ${esc(p.title)}">
+        <div class="cover cat-${p.category}">${cover}${flags ? `<div class="card-flags">${flags}</div>` : ""}</div>
         <div class="card-body">
-          <span class="badge">${c.label}</span>${flags}
+          <span class="badge">${c.label}</span>
           <h3>${esc(p.title)}</h3>
-          <p>${esc(p.desc)}</p>
+          <p>${esc(p.summary || p.desc)}</p>
           <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
         </div>
       </article>`;
@@ -106,6 +106,8 @@ function renderGrid(cat = "all") {
 
 function openModal(p) {
   const c = CATEGORIES[p.category] || CATEGORIES.all;
+  const inlineLink = p.category === "gaming" && p.link;
+  const projectLink = p.link ? `<a class="${inlineLink ? "game-link" : "btn ghost"}" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText || "View Project \u2197")}</a>` : "";
   const gallery = p.gallery || [];
   const sections = p.sections || [];
   const tabs = [];
@@ -119,11 +121,11 @@ function openModal(p) {
     <div id="stage"></div>
     <div class="modal-meta"><span class="badge">${c.label}</span>${p.course ? `<span class="course mono">${esc(p.course)}</span>` : ""}</div>
     <h3>${esc(p.title)}</h3>
-    <p>${esc(p.desc)}</p>
+    <p>${esc(p.desc)}${inlineLink ? "&nbsp;" + projectLink : ""}</p>
     ${p.highlights ? `<ul class="highlights">${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
     <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
     ${p.embed ? `<a class="btn primary" href="${esc(p.embed)}" target="_blank" rel="noopener">\u26f6 Open Dashboard Full Screen</a>` : ""}
-    ${p.link ? `<a class="btn ghost" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText || "View Project \u2197")}</a>` : ""}`;
+    ${inlineLink ? "" : projectLink}`;
 
   const stage = document.getElementById("stage");
   const show = id => {
@@ -221,6 +223,7 @@ function openModal(p) {
 
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
+  modal.querySelector(".modal-box").scrollTop = 0;
 }
 
 function openLightbox(src, cap) {
@@ -262,7 +265,10 @@ grid.addEventListener("click", e => {
 });
 grid.addEventListener("keydown", e => {
   const card = e.target.closest(".card");
-  if (card && e.key === "Enter") openModal(PROJECTS[card.dataset.i]);
+  if (card && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    openModal(PROJECTS[card.dataset.i]);
+  }
 });
 document.getElementById("closeModal").onclick = closeModal;
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
