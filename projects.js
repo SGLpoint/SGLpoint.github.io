@@ -12,23 +12,23 @@
    ========================================================= */
 const PROJECTS = [
   {
-    "title": "Credit Risk Analytics Dashboard",
-    "summary": "Explore default patterns and data quality across 32,581 loans in Power BI.",
-    "category": "powerbi",
-    "desc": "A 7-page interactive Power BI report exploring 32,581 loans to understand what drives default \u2014 from portfolio overview and risk factors to data quality checks and model feature evaluation.",
+    "title": "A Christmas in Data",
+    "category": "gaming",
+    "summary": "Open 12 charts on a 3D Christmas tree to unlock a winter bike ride.",
+    "desc": "I turned a bike sales report into a 3D Christmas tree. Tap an ornament to reveal a hologram, then tap again to explore the chart.",
     "tags": [
-      "Power BI",
-      "DAX",
-      "Data Quality",
-      "Guided Navigation"
+      "Three.js",
+      "Blender",
+      "Data Visualization",
+      "Game Design"
     ],
-    "embed": "",
-    "youtube": "https://www.youtube.com/embed/nIWIKQhijp8",
+    "youtube": "https://www.youtube.com/embed/W-LBXfqTAqU",
+    "link": "https://sglpoint.github.io/A-Christmas-in-Data/",
+    "linkText": "Game Link \u2197",
     "highlights": [
-      "KPIs: 32,581 loans \u00b7 7,108 defaults \u00b7 21.82% default rate \u00b7 $9,589 avg loan",
-      "Risk-factor analysis: renters default at 31.6% vs. 7.5% for homeowners; prior defaulters at 37.8%",
-      "Data-quality page flags 4,011 missing values and invalid records before modeling",
-      "Pearson correlation heatmap and model performance-vs-stability chart feed the ML pipeline"
+      "Explore sales and returns for 130 products across six markets using fictional data from the Microsoft AdventureWorks sample dataset.",
+      "Compare two products side by side on six measures, from profit to return rate.",
+      "Visit all 12 charts, then choose a route through the city, up the mountain or along the lake."
     ]
   },
   {
@@ -849,6 +849,26 @@ const PROJECTS = [
     ]
   },
   {
+    "title": "Credit Risk Analytics Dashboard",
+    "summary": "Explore default patterns and data quality across 32,581 loans in Power BI.",
+    "category": "powerbi",
+    "desc": "A 7-page interactive Power BI report exploring 32,581 loans to understand what drives default \u2014 from portfolio overview and risk factors to data quality checks and model feature evaluation.",
+    "tags": [
+      "Power BI",
+      "DAX",
+      "Data Quality",
+      "Guided Navigation"
+    ],
+    "embed": "",
+    "youtube": "https://www.youtube.com/embed/nIWIKQhijp8",
+    "highlights": [
+      "KPIs: 32,581 loans \u00b7 7,108 defaults \u00b7 21.82% default rate \u00b7 $9,589 avg loan",
+      "Risk-factor analysis: renters default at 31.6% vs. 7.5% for homeowners; prior defaulters at 37.8%",
+      "Data-quality page flags 4,011 missing values and invalid records before modeling",
+      "Pearson correlation heatmap and model performance-vs-stability chart feed the ML pipeline"
+    ]
+  },
+  {
     "title": "The Elegance of Jade \u2014 AI Luxury Jewelry Commercial",
     "summary": "A jewelry commercial that uses light and movement to reveal the translucence of jade.",
     "category": "aivideo",
@@ -883,18 +903,6 @@ const PROJECTS = [
       "Visual continuity: maintained character presence and emotional tone across sequential story beats",
       "Cinematic assembly: combined AI video generation, ambient sound design, and pacing to convey mood visually"
     ]
-  },
-  {
-    "title": "Jin Yong\u2019s Wuxia Legends \u2014 Fan-Made Opening",
-    "summary": "An animated tribute to 28 characters from all 15 of Jin Yong\u2019s wuxia novels.",
-    "category": "aivideo",
-    "desc": "A fan-made opening that brings 28 characters from all 15 of Jin Yong\u2019s wuxia novels into one animated tribute.",
-    "tags": [
-      "AI Animation",
-      "Wuxia",
-      "Opening Sequence"
-    ],
-    "youtube": "https://www.youtube.com/embed/VHFrFjgV8Ao"
   },
   {
     "title": "A Piano Dream Above the Clouds",
@@ -933,6 +941,18 @@ const PROJECTS = [
       "Motion & rhythm: edited upbeat cuts and runway walk cycles to capture the tempo of a live fashion show",
       "Short-form delivery: tailored vertical framing and visual hooks for YouTube Shorts and social feeds"
     ]
+  },
+  {
+    "title": "Jin Yong\u2019s Wuxia Legends \u2014 Fan-Made Opening",
+    "summary": "An animated tribute to 28 characters from all 15 of Jin Yong\u2019s wuxia novels.",
+    "category": "aivideo",
+    "desc": "A fan-made opening that brings 28 characters from all 15 of Jin Yong\u2019s wuxia novels into one animated tribute.",
+    "tags": [
+      "AI Animation",
+      "Wuxia",
+      "Opening Sequence"
+    ],
+    "youtube": "https://www.youtube.com/embed/VHFrFjgV8Ao"
   }
 ];
 
