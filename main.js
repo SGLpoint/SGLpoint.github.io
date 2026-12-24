@@ -9,7 +9,7 @@ document.getElementById("statProjects").textContent = PROJECTS.length;
 const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function highlightPy(src = "") {
-  const rx = /(#[^\n]*|--[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:import|from|as|def|return|if|elif|else|for|in|not|and|or|True|False|None|raise|del|SELECT|FROM|WHERE|GROUP|BY|JOIN|ON|AS|CASE|WHEN|THEN|END|UNION|ALL|CREATE|OR|REPLACE|TEMP|VIEW|SCHEMA|IF|EXISTS|COALESCE|MAX|MIN|FULL|OUTER|AND|NOT|NULL|IS|IN|VALUES)\b|\b\d+(?:\.\d+)?\b)/g;
+  const rx = /(#[^\n]*|--[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:import|from|as|def|return|if|elif|else|for|in|not|and|or|True|False|None|raise|del|SELECT|FROM|WHERE|GROUP|BY|JOIN|ON|AS|CASE|WHEN|THEN|END|UNION|ALL|CREATE|OR|REPLACE|TEMP|VIEW|SCHEMA|IF|EXISTS|COALESCE|SUM|DISTINCTCOUNT|DIVIDE|MAX|MIN|FULL|OUTER|AND|NOT|NULL|IS|IN|VALUES)\b|\b\d+(?:\.\d+)?\b)/g;
   let out = "", last = 0, m;
   while ((m = rx.exec(src)) !== null) {
     out += esc(src.slice(last, m.index));
@@ -62,33 +62,42 @@ function renderCodePanel(code, title, idx) {
   return `<div class="code-panel">
     <div class="code-head">
       <span class="mono">${esc(title || "script.py")} <em class="code-lines">(${lineCount} lines)</em></span>
-      <div class="code-actions">
-        <button type="button" class="expand-btn mono">Expand</button>
-        <button type="button" class="copy-btn mono" data-cidx="${idx}">Copy Code</button>
-      </div>
+      <button type="button" class="copy-btn mono" data-cidx="${idx}">Copy Code</button>
     </div>
     <pre class="py-code mono"><code>${highlightPy(code)}</code></pre>
   </div>`;
 }
 
+const inCategory = (p, cat) => cat === "all" || p.category === cat || p.alsoIn?.includes(cat);
+
 function renderFilters(active = "all") {
   filters.innerHTML = Object.entries(CATEGORIES)
-    .filter(([k]) => k === "all" || PROJECTS.some(p => p.category === k))
+    .filter(([k]) => PROJECTS.some(p => inCategory(p, k)))
     .map(([k, v]) => `<button class="chip ${k === active ? "on" : ""}" data-cat="${k}">${v.icon} ${v.label}</button>`)
     .join("");
 }
 
+function renderComparison({ title, metrics }) {
+  return `<div class="comparison">
+    <strong class="mono">${esc(title)}</strong>
+    ${metrics.map(({ label, percent }) => `<div class="comparison-row">
+      <span>${esc(label)}</span><b class="mono">${esc(percent)}%</b>
+      <div class="comparison-track"><span style="width:${Math.min(100,Math.max(0,Number(percent)))}%"></span></div>
+    </div>`).join("")}
+  </div>`;
+}
+
 function renderGrid(cat = "all") {
-  const list = PROJECTS.map((p, i) => ({ ...p, i })).filter(p => cat === "all" || p.category === cat);
+  const list = PROJECTS.map((p, i) => ({ ...p, i })).filter(p => inCategory(p, cat));
   grid.innerHTML = list.map(p => {
     const c = CATEGORIES[p.category] || CATEGORIES.all;
-    const cover = p.image
+    const cover = p.comparison ? renderComparison(p.comparison) : p.image
       ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" />`
       : `<span class="cover-ico">${c.icon}</span>`;
     const flags = [
       p.embed ? `<span class="course mono live-tag">\u25cf INTERACTIVE</span>` : "",
-      (p.video || p.youtube) ? `<span class="course mono">\u25b6 VIDEO${p.category === "gaming" && p.link ? " / GAME LINK" : ""}</span>` : "",
-      p.flag ? `<span class="course mono">${esc(p.flag)}</span>` : ((p.sections && p.sections.length) ? `<span class="course mono">&lt;/&gt; CODE &amp; TABLES</span>` : ""),
+      (p.video || p.youtube) ? `<span class="course mono">\u25b6 VIDEO${p.demo ? " / PLAY" : p.category === "gaming" && p.link ? " / GAME LINK" : ""}</span>` : "",
+      p.flag ? `<span class="course mono">${esc(p.flag)}</span>` : ((!p.demo && p.sections?.length) ? `<span class="course mono">&lt;/&gt; CODE &amp; TABLES</span>` : ""),
       p.course ? `<span class="course mono">${esc(p.course)}</span>` : ""
     ].join("");
     return `
@@ -106,7 +115,7 @@ function renderGrid(cat = "all") {
 
 function openModal(p) {
   const c = CATEGORIES[p.category] || CATEGORIES.all;
-  const inlineLink = p.category === "gaming" && p.link;
+  const inlineLink = (p.category === "gaming" || p.demo) && p.link;
   const projectLink = p.link ? `<a class="${inlineLink ? "game-link" : "btn ghost"}" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText || "View Project \u2197")}</a>` : "";
   const gallery = p.gallery || [];
   const sections = p.sections || [];
@@ -117,7 +126,10 @@ function openModal(p) {
   if (gallery.length) tabs.push({ id: "shots", label: "\u25a3 Screenshots" });
 
   modalBody.innerHTML = `
-    ${tabs.length > 1 ? `<div class="tabs">${tabs.map((t, k) => `<button class="tab ${k === 0 ? "on" : ""}" data-tab="${t.id}">${esc(t.label)}</button>`).join("")}</div>` : ""}
+    ${tabs.length > 1 ? `<div class="tabs${p.demo ? " demo-tabs" : ""}">
+      ${tabs.map((t, k) => `<button class="tab ${k === 0 ? "on" : ""}" data-tab="${t.id}">${esc(t.label)}</button>`).join("")}
+      ${p.demo && p.link ? `<a class="tab demo-link" href="${esc(p.link)}" target="_blank" rel="noopener">Explore in 3D \u2197</a>` : ""}
+    </div>` : ""}
     <div id="stage"></div>
     <div class="modal-meta"><span class="badge">${c.label}</span>${p.course ? `<span class="course mono">${esc(p.course)}</span>` : ""}</div>
     <h3>${esc(p.title)}</h3>
@@ -132,6 +144,11 @@ function openModal(p) {
     if (id === "dash") {
       stage.innerHTML = `<div class="embed dash"><iframe src="${esc(p.embed)}" allowfullscreen frameborder="0" title="${esc(p.title)}"></iframe></div>`;
     } else if (id === "video") {
+      if (p.youtube && location.protocol === "file:") {
+        const watch = p.youtube.replace("/embed/", "/watch?v=");
+        stage.innerHTML = `<a class="embed placeholder cat-${p.category}" href="${esc(watch)}" target="_blank" rel="noopener">\u25b6 Watch on YouTube \u2197</a>`;
+        return;
+      }
       stage.innerHTML = p.youtube
         ? `<div class="embed${p.vertical ? " vertical" : ""}"><iframe src="${esc(p.youtube)}" allowfullscreen frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title="${esc(p.title)}"></iframe></div>`
         : `<video class="modal-img" src="${esc(p.video)}" controls controlslist="nodownload" oncontextmenu="return false" playsinline preload="metadata"></video>`;
@@ -164,14 +181,6 @@ function openModal(p) {
 
       stage.querySelectorAll(".chart-card img").forEach(img => {
         img.addEventListener("click", () => openLightbox(img.src, img.alt));
-      });
-
-      stage.querySelectorAll(".expand-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const panel = btn.closest(".code-panel");
-          const expanded = panel.classList.toggle("expanded");
-          btn.textContent = expanded ? "Collapse" : "Expand";
-        });
       });
 
       stage.querySelectorAll(".copy-btn").forEach(copyBtn => {
@@ -216,8 +225,8 @@ function openModal(p) {
     }
   };
   show(tabs[0] ? tabs[0].id : "none");
-  modalBody.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
-    modalBody.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b));
+  modalBody.querySelectorAll("button.tab").forEach(b => b.addEventListener("click", () => {
+    modalBody.querySelectorAll("button.tab").forEach(x => x.classList.toggle("on", x === b));
     show(b.dataset.tab);
   }));
 

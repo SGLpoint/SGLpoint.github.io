@@ -12,23 +12,47 @@
    ========================================================= */
 const PROJECTS = [
   {
-    "title": "A Christmas in Data",
-    "category": "gaming",
-    "summary": "Open 12 charts on a 3D Christmas tree to unlock a winter bike ride.",
-    "desc": "I turned a bike sales report into a 3D Christmas tree. Tap an ornament to reveal a hologram, then tap again to explore the chart.",
+    "title": "Extending Power BI with AI",
+    "category": "powerbi",
+    "alsoIn": ["gaming"],
+    "summary": "A Christmas in Data explores $24.91M in sales across 25,164 sample orders.",
+    "desc": "I analyzed AdventureWorks sales and returns in Power BI, then used AI to build 12 interactive 3D charts.",
+    "comparison": {
+      "title": "Bikes",
+      "metrics": [
+        { "label": "Revenue share", "percent": 94.9 },
+        { "label": "Unit share", "percent": 16.5 }
+      ]
+    },
     "tags": [
-      "Three.js",
-      "Blender",
-      "Data Visualization",
-      "Game Design"
+      "Power BI",
+      "DAX",
+      "Python",
+      "Generative AI",
+      "Three.js"
     ],
     "youtube": "https://www.youtube.com/embed/W-LBXfqTAqU",
     "link": "https://sglpoint.github.io/A-Christmas-in-Data/",
-    "linkText": "Game Link \u2197",
-    "highlights": [
-      "Explore sales and returns for 130 products across six markets using fictional data from the Microsoft AdventureWorks sample dataset.",
-      "Compare two products side by side on six measures, from profit to return rate.",
-      "Visit all 12 charts, then choose a route through the city, up the mountain or along the lake."
+    "linkText": "Play Link \u2197",
+    "demo": true,
+    "sections": [
+      {
+        "label": "Analysis & DAX",
+        "note": "Road bikes led sales at $11.29M. Mountain bikes had the highest gross margin at 45.8%, compared with 38.7% for road bikes.",
+        "tables": [
+          {
+            "title": "Bike sales \u00b7 Jan 2015\u2013Jun 2017",
+            "headers": ["Bike type", "Revenue", "Gross profit", "Margin"],
+            "rows": [
+              ["Road", "$11.29M", "$4.37M", "38.7%"],
+              ["Mountain", "$8.58M", "$3.93M", "45.8%"],
+              ["Touring", "$3.77M", "$1.43M", "37.8%"]
+            ]
+          }
+        ],
+        "codeTitle": "DAX measures",
+        "code": "Total Orders = DISTINCTCOUNT(AW_Sales[OrderNumber])\nTotal Revenue = SUM(AW_Sales[Revenue*])\nTotal Profit = [Total Revenue] - [Total Cost]\nGross Margin % = DIVIDE([Total Profit], [Total Revenue])"
+      }
     ]
   },
   {
