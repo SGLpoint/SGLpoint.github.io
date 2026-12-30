@@ -298,6 +298,7 @@ b { color: var(--cyan); font-weight: 600; }
 .cat-databricks { background: radial-gradient(circle at 30% 30%, #ff362140, transparent 60%), linear-gradient(135deg, #0a0f1f, #200805); }
 .cat-python     { background: radial-gradient(circle at 30% 30%, #3776ab66, transparent 60%), linear-gradient(135deg, #0a0f1f, #071a2e); }
 .cat-aivideo    { background: radial-gradient(circle at 30% 30%, #a855f766, transparent 60%), linear-gradient(135deg, #0a0f1f, #1a0730); }
+.cat-datagame   { background: radial-gradient(circle at 30% 30%, #db416f4d, transparent 65%), linear-gradient(135deg, #170c23, #091f34); }
 .cat-gaming     { background: radial-gradient(circle at 30% 30%, #00d9bc55, transparent 65%), linear-gradient(135deg, #061e29, #073351); }
 .card-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(14px, 1.2vw, 22px); }
 .card-flags { position: absolute; top: 10px; right: 10px; left: 10px; display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }

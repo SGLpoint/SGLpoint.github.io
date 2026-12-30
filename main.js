@@ -133,7 +133,7 @@ function openModal(p) {
     <div id="stage"></div>
     <div class="modal-meta"><span class="badge">${c.label}</span>${p.course ? `<span class="course mono">${esc(p.course)}</span>` : ""}</div>
     <h3>${esc(p.title)}</h3>
-    <p>${esc(p.desc)}${inlineLink ? "&nbsp;" + projectLink : ""}</p>
+    <p>${esc(p.desc)}${inlineLink ? " " + projectLink : ""}</p>
     ${p.highlights ? `<ul class="highlights">${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
     <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
     ${p.embed ? `<a class="btn primary" href="${esc(p.embed)}" target="_blank" rel="noopener">\u26f6 Open Dashboard Full Screen</a>` : ""}
@@ -289,8 +289,14 @@ document.addEventListener("keydown", e => {
   }
 });
 
-// scroll reveal
-const io = new IntersectionObserver(entries => entries.forEach(en => en.isIntersecting && en.target.classList.add("show")), { threshold: 0.1 });
+// A single-column gallery can be taller than ten screens. Reveal it on entry.
+const io = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    target.classList.add("show");
+    io.unobserve(target);
+  }
+}, { rootMargin: "0px 0px -32px" });
 document.querySelectorAll(".section").forEach(s => io.observe(s));
 
 renderFilters();

@@ -1,6 +1,6 @@
 /* =========================================================
    Edit your projects here - no need to touch other files
-   category: "powerbi" | "databricks" | "python" | "aivideo" | "gaming"
+   category: "powerbi" | "databricks" | "python" | "aivideo" | "datagame" | "gaming"
    summary   : (optional) short card copy. The popup always shows the full description.
    embed     : (optional) Power BI "Publish to web" URL -> interactive dashboard in the popup
                e.g. "https://app.powerbi.com/view?r=xxxxxxxx"
@@ -661,6 +661,28 @@ const PROJECTS = [
     "linkText": "Dataset on Kaggle \u2197"
   },
   {
+    "title": "DataWorld Canada",
+    "category": "datagame",
+    "alsoIn": ["python"],
+    "summary": "Explore the cost of living in a 3D city built on real Canadian data.",
+    "desc": "I used Python and SQL to turn Canadian public data into a walkable city, from the port to the supermarket.",
+    "tags": [
+      "Python",
+      "SQL",
+      "Machine Learning",
+      "Three.js"
+    ],
+    "youtube": "https://www.youtube.com/embed/JL_8yGlC3Kw",
+    "link": "https://sglpoint.github.io/DataWorld/",
+    "linkText": "Play DataWorld Canada \u2197",
+    "demo": true,
+    "highlights": [
+      "Would a raise cover higher rent? Compare a year of take-home pay, rent and moving costs.",
+      "In a simulation where U.S. orders fall by 20%, Canadian energy exporters have the most revenue at risk.",
+      "I compared 11 models and tested the winner on 14,939 Toronto bus reports. On the 935 Express, it was 82% accurate but missed 23 of 30 long delays."
+    ]
+  },
+  {
     "title": "Adventure Works Retail Analytics Dashboard",
     "summary": "Compare sales, profits and product returns by region and over time.",
     "category": "powerbi",
@@ -851,6 +873,26 @@ const PROJECTS = [
     ]
   },
   {
+    "title": "Credit Risk Analytics Dashboard",
+    "summary": "Explore default patterns and data quality across 32,581 loans in Power BI.",
+    "category": "powerbi",
+    "desc": "A 7-page interactive Power BI report exploring 32,581 loans to understand what drives default \u2014 from portfolio overview and risk factors to data quality checks and model feature evaluation.",
+    "tags": [
+      "Power BI",
+      "DAX",
+      "Data Quality",
+      "Guided Navigation"
+    ],
+    "embed": "",
+    "youtube": "https://www.youtube.com/embed/nIWIKQhijp8",
+    "highlights": [
+      "KPIs: 32,581 loans \u00b7 7,108 defaults \u00b7 21.82% default rate \u00b7 $9,589 avg loan",
+      "Risk-factor analysis: renters default at 31.6% vs. 7.5% for homeowners; prior defaulters at 37.8%",
+      "Data-quality page flags 4,011 missing values and invalid records before modeling",
+      "Pearson correlation heatmap and model performance-vs-stability chart feed the ML pipeline"
+    ]
+  },
+  {
     "title": "Zodiac Sea",
     "category": "gaming",
     "summary": "Explore twelve zodiac palaces by the sea and challenge AI opponents in mini-games.",
@@ -870,26 +912,6 @@ const PROJECTS = [
       "Ride the waterslide in Aquarius or sit down at the piano in Leo.",
       "Switch to night to see each constellation above its palace.",
       "Explore in English or Chinese with a keyboard and mouse or touch controls."
-    ]
-  },
-  {
-    "title": "Credit Risk Analytics Dashboard",
-    "summary": "Explore default patterns and data quality across 32,581 loans in Power BI.",
-    "category": "powerbi",
-    "desc": "A 7-page interactive Power BI report exploring 32,581 loans to understand what drives default \u2014 from portfolio overview and risk factors to data quality checks and model feature evaluation.",
-    "tags": [
-      "Power BI",
-      "DAX",
-      "Data Quality",
-      "Guided Navigation"
-    ],
-    "embed": "",
-    "youtube": "https://www.youtube.com/embed/nIWIKQhijp8",
-    "highlights": [
-      "KPIs: 32,581 loans \u00b7 7,108 defaults \u00b7 21.82% default rate \u00b7 $9,589 avg loan",
-      "Risk-factor analysis: renters default at 31.6% vs. 7.5% for homeowners; prior defaulters at 37.8%",
-      "Data-quality page flags 4,011 missing values and invalid records before modeling",
-      "Pearson correlation heatmap and model performance-vs-stability chart feed the ML pipeline"
     ]
   },
   {
@@ -1000,6 +1022,10 @@ const CATEGORIES = {
   "aivideo": {
     "label": "AI Video Creation",
     "icon": "\ud83c\udfac"
+  },
+  "datagame": {
+    "label": "Data Game Project",
+    "icon": "\ud83c\udf41"
   },
   "gaming": {
     "label": "Game Project",
